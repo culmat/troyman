@@ -1,7 +1,7 @@
-# Jay - System Monitoring Traffic Light Application
+# Troyman - System Monitoring Traffic Light Application
 
 ## Overview
-Jay is a system tray application that provides visual monitoring of multiple systems through a traffic light metaphor. It displays system status using colored indicators (green/yellow/red) both in a system tray icon and a desktop overlay window.
+Troyman is a system tray application that provides visual monitoring of multiple systems through a traffic light metaphor. It displays system status using colored indicators (green/yellow/red) both in a system tray icon and a desktop overlay window.
 
 ## Core Features
 
@@ -11,7 +11,7 @@ Jay is a system tray application that provides visual monitoring of multiple sys
 - **Color Coding**: Green (healthy), Yellow (warning), Red (critical/down)
 
 ### **Plugin-Based Sensor Architecture**
-- **Configuration-Driven**: Sensors defined via `.cfg` files in `~/.jay/` directory
+- **Configuration-Driven**: Sensors defined via `.cfg` files in `~/.troyman/` directory
 - **Extensible**: Support for custom sensor implementations
 - **Built-in Sensors**:
   - `DummySensor` - Random status for testing
@@ -26,7 +26,7 @@ Jay is a system tray application that provides visual monitoring of multiple sys
   type=<Sesnor type>
   [sensor-specific properties]
   ```
-- **Hot Loading**: Automatically loads all `.cfg` files from `~/.jay/` on startup
+- **Hot Loading**: Automatically loads all `.cfg` files from `~/.troyman/` on startup
 
 ### **User Interface**
 - **System Tray Integration**: Right-click menu for sensor control and application management

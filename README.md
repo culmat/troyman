@@ -32,11 +32,11 @@ The executable will be available at `target/release/troyman`.
 
 ## Configuration
 
-TROYMAN looks for sensor configurations in the `~/.jay/` directory. Each sensor is defined by a `.cfg` file.
+TROYMAN looks for sensor configurations in the `~/.troyman/` directory. Each sensor is defined by a `.cfg` file.
 
 ### Example Sensor Configurations
 
-#### HTTP Sensor (`~/.jay/google.cfg`)
+#### HTTP Sensor (`~/.troyman/google.cfg`)
 ```ini
 name=Google Health Check
 type=http
@@ -45,7 +45,7 @@ timeout=5000
 interval=10000
 ```
 
-#### Time Sensor (`~/.jay/business_hours.cfg`)
+#### Time Sensor (`~/.troyman/business_hours.cfg`)
 ```ini
 name=Business Hours
 type=time
@@ -54,14 +54,14 @@ end_hour=17
 timezone=UTC
 ```
 
-#### Toggle Sensor (`~/.jay/manual.cfg`)
+#### Toggle Sensor (`~/.troyman/manual.cfg`)
 ```ini
 name=Manual Toggle
 type=toggle
 default_status=green
 ```
 
-#### Dummy Sensor (`~/.jay/test.cfg`)
+#### Dummy Sensor (`~/.troyman/test.cfg`)
 ```ini
 name=Test Sensor
 type=dummy
@@ -120,7 +120,7 @@ Random status generator for testing purposes.
 ```
 
 The application will:
-1. Create the `~/.jay/` directory if it doesn't exist
+1. Create the `~/.troyman/` directory if it doesn't exist
 2. Generate example sensor configurations
 3. Start monitoring sensors
 4. Display a system tray icon
@@ -159,7 +159,7 @@ TROYMAN uses embedded Lua scripts for sensor logic. Create custom sensors by:
    end
    ```
 
-3. **Creating a configuration file** in `~/.jay/`:
+3. **Creating a configuration file** in `~/.troyman/`:
    ```ini
    name=My Custom Sensor
    type=my_custom_type
@@ -195,7 +195,7 @@ TROYMAN follows a hybrid Rust/Lua architecture:
 - Ensure network connectivity for HTTP sensors
 
 **Configuration not reloading:**
-- Check file permissions in `~/.jay/` directory
+- Check file permissions in `~/.troyman/` directory
 - Verify file watcher functionality
 
 ### Logging

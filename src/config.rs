@@ -24,7 +24,7 @@ impl ConfigManager {
     pub async fn new() -> Result<Self> {
         let config_dir = dirs::home_dir()
             .context("Failed to get home directory")?
-            .join(".jay");
+            .join(".troyman");
 
         // Create config directory if it doesn't exist
         if !config_dir.exists() {

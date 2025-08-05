@@ -1,4 +1,4 @@
-# Jay - Technical Design Document
+# Troyman - Technical Design Document
 
 ## Technology Stack
 
@@ -22,7 +22,7 @@
 
 ### 1. Core Application (Rust)
 ```
-jay-core/
+troyman-core/
 ├── main.rs              # Application entry point
 ├── tray/                # System tray management
 ├── overlay/             # Desktop overlay window
@@ -42,7 +42,7 @@ jay-core/
 ### 2. Sensor Framework (Rust + Lua)
 
 **Rust Sensor Manager**:
-- Loads `.cfg` files from `~/.jay/`
+- Loads `.cfg` files from `~/.troyman/`
 - Spawns Lua VMs for each sensor
 - Manages sensor lifecycle and threading
 - Aggregates status updates via channels
@@ -65,7 +65,7 @@ end
 
 ### 3. Built-in Sensors (Lua)
 
-**Sensor Configurations** (`~/.jay/`):
+**Sensor Configurations** (`~/.troyman/`):
 ```ini
 # http_sensor.cfg
 name=Web Server
@@ -106,17 +106,17 @@ end
 
 **File Structure**:
 ```
-~/.jay/
+~/.troyman/
 ├── sensors/          # Lua sensor implementations
 │   ├── http.lua
 │   ├── dummy.lua
 │   └── time.lua
 ├── *.cfg            # Sensor configurations
-└── jay.toml         # Global application settings
+└── troyman.toml         # Global application settings
 ```
 
 **Hot Reload Mechanism**:
-- File system watcher monitors `~/.jay/`
+- File system watcher monitors `~/.troyman/`
 - Configuration changes trigger sensor restart
 - Lua code changes reload sensor implementations
 
