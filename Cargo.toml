@@ -44,3 +44,10 @@ windows = { version = "0.52", features = [
 objc2 = "0.4"
 objc2-foundation = "0.2"
 objc2-app-kit = "0.2"
+
+# Cross-compilation configuration
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+
+[target.x86_64-pc-windows-msvc]
+linker = "lld"
